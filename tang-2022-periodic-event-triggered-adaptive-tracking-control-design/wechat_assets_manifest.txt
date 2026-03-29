@@ -1,0 +1,11 @@
+figure_1.png	__PUBLIC_IMAGE_PREFIX__/figure_1.png
+figure_13.png	__PUBLIC_IMAGE_PREFIX__/figure_13.png
+figure_15.png	__PUBLIC_IMAGE_PREFIX__/figure_15.png
+figure_17.png	__PUBLIC_IMAGE_PREFIX__/figure_17.png
+figure_2.png	__PUBLIC_IMAGE_PREFIX__/figure_2.png
+figure_4.png	__PUBLIC_IMAGE_PREFIX__/figure_4.png
+figure_5.png	__PUBLIC_IMAGE_PREFIX__/figure_5.png
+header.png	__PUBLIC_IMAGE_PREFIX__/header.png
+periodic_etm.png	__PUBLIC_IMAGE_PREFIX__/periodic_etm.png
+system_model.png	__PUBLIC_IMAGE_PREFIX__/system_model.png
+theorem_1.png	__PUBLIC_IMAGE_PREFIX__/theorem_1.png

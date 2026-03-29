@@ -1,0 +1,13 @@
+algorithm_1.png	__PUBLIC_IMAGE_PREFIX__/algorithm_1.png
+definition_1.png	__PUBLIC_IMAGE_PREFIX__/definition_1.png
+figure_1.png	__PUBLIC_IMAGE_PREFIX__/figure_1.png
+figure_2.png	__PUBLIC_IMAGE_PREFIX__/figure_2.png
+figure_3.png	__PUBLIC_IMAGE_PREFIX__/figure_3.png
+figure_4.png	__PUBLIC_IMAGE_PREFIX__/figure_4.png
+figure_5.png	__PUBLIC_IMAGE_PREFIX__/figure_5.png
+header.png	__PUBLIC_IMAGE_PREFIX__/header.png
+lemma_1.png	__PUBLIC_IMAGE_PREFIX__/lemma_1.png
+proposition_2.png	__PUBLIC_IMAGE_PREFIX__/proposition_2.png
+system_model.png	__PUBLIC_IMAGE_PREFIX__/system_model.png
+theorem_1.png	__PUBLIC_IMAGE_PREFIX__/theorem_1.png
+tvblf.png	__PUBLIC_IMAGE_PREFIX__/tvblf.png

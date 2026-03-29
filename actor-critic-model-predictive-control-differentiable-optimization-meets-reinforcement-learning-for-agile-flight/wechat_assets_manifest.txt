@@ -1,0 +1,9 @@
+algorithm_1.png	__PUBLIC_IMAGE_PREFIX__/algorithm_1.png
+algorithm_2.png	__PUBLIC_IMAGE_PREFIX__/algorithm_2.png
+figure_1.png	__PUBLIC_IMAGE_PREFIX__/figure_1.png
+figure_10.png	__PUBLIC_IMAGE_PREFIX__/figure_10.png
+figure_5.png	__PUBLIC_IMAGE_PREFIX__/figure_5.png
+figure_6.png	__PUBLIC_IMAGE_PREFIX__/figure_6.png
+figure_7.png	__PUBLIC_IMAGE_PREFIX__/figure_7.png
+figure_8.png	__PUBLIC_IMAGE_PREFIX__/figure_8.png
+header.png	__PUBLIC_IMAGE_PREFIX__/header.png
