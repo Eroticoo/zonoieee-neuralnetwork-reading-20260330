@@ -1,6 +1,6 @@
 # 面向敏捷飞行的 Actor-Critic 模型预测控制：可微优化与强化学习的结合
 
-![论文抬头：标题与作者](__PUBLIC_IMAGE_PREFIX__/header.png)
+![论文抬头：标题与作者](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/header.png)
 
 - 关键词：Actor-Critic；模型预测控制；可微优化；四旋翼敏捷飞行；神经网络代价图；Model-Predictive Value Expansion
 
@@ -92,7 +92,7 @@ $$
 
 Figure 1 是理解全文最重要的一张图。图中上半部分是标准 AC-MLP：actor 直接由多层感知机输出动作；下半部分是本文提出的 AC-MPC：actor 先输出 cost map，再交给 diffMPC 结合状态和约束求解动作。
 
-![框架图：Figure 1，AC-MPC 与 AC-MLP 对比](__PUBLIC_IMAGE_PREFIX__/figure_1.png)
+![框架图：Figure 1，AC-MPC 与 AC-MLP 对比](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/figure_1.png)
 
 这张图的价值在于，它直接解释了作者想要的结构先验来自哪里。AC-MPC 的控制命令不是任意网络输出，而是由一个带动力学和约束的优化层生成，因此它天然保留了模型驱动控制对可行性和短期预测的偏好。这也是后文鲁棒性和分布外表现更强的直观来源。
 
@@ -108,7 +108,7 @@ $$
 
 收集轨迹，再计算 reward-to-go 和 advantage，随后通过 PPO 风格的策略梯度以及 diffMPC 的反向传播更新 cost map，同时拟合 value function。
 
-![算法流程：Algorithm 1，AC-MPC 训练流程](__PUBLIC_IMAGE_PREFIX__/algorithm_1.png)
+![算法流程：Algorithm 1，AC-MPC 训练流程](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/algorithm_1.png)
 
 这一块的关键不只是“能训练”，而是说明了**MPC 优化层本身参与了策略梯度传播**。也就是说，网络学习的不是最终动作，而是能让优化器在当前动力学下输出好动作的代价系数。这比直接输出动作更贴近控制设计逻辑。
 
@@ -116,7 +116,7 @@ $$
 
 作者没有把 MPC 在时域内预测出来的后续状态和动作丢掉，而是进一步提出 **Model-Predictive Value Expansion**。在 **Algorithm 2** 中，MPC 预测得到的 $x_{k:k+H},u_{k:k+H}$ 被用于构造更丰富的 value targets，再配合 TD$(\lambda)$ 更新 critic。
 
-![算法流程：Algorithm 2，带 MPVE 的 AC-MPC](__PUBLIC_IMAGE_PREFIX__/algorithm_2.png)
+![算法流程：Algorithm 2，带 MPVE 的 AC-MPC](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/algorithm_2.png)
 
 这一块的意义很大，因为它体现了 AC-MPC 不只是在 actor 侧使用模型。MPVE 说明模型预测还能反哺 critic，让价值网络在较少真实交互样本下获得更强的尾部成本信息。后面的样本效率实验正是围绕这一点展开。
 
@@ -124,7 +124,7 @@ $$
 
 在文章后半部分，作者进一步研究 AC-MPC 内部到底学到了什么。Figure 10 通过线性 probe 去预测学习到的终端二次代价 $Q_N,p_N$，输入则来自 critic 值函数的 Hessian 和梯度信息。
 
-![技术分析图：Figure 10，critic 曲率与 learned cost 的相关性](__PUBLIC_IMAGE_PREFIX__/figure_10.png)
+![技术分析图：Figure 10，critic 曲率与 learned cost 的相关性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/figure_10.png)
 
 作者观察到，线性层已经能较准确地从 critic 的导数信息恢复出 learned cost terms。这说明 critic 学到的并不只是一个模糊回报估计器，而是与 MPC 使用的局部二次代价地形存在强相关。这块分析虽然不是收敛性定理，但它为 AC-MPC 的内部耦合提供了很有说服力的机理解释。
 
@@ -144,25 +144,25 @@ $$
 
 #### 证据块 A：Figure 5 说明 AC-MPC 在困难赛道上训练更快、上限更高
 
-![结果图：Figure 5，不同赛道上的奖励演化](__PUBLIC_IMAGE_PREFIX__/figure_5.png)
+![结果图：Figure 5，不同赛道上的奖励演化](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/figure_5.png)
 
 Figure 5 比较了 AC-MLP 与 AC-MPC 在三条赛道上的训练奖励。作者给出的结论很清楚：在较简单的 Horizontal 赛道，两者表现接近；但在 Vertical 和 SplitS 这类更依赖复杂机动的任务上，AC-MPC 收敛更快，最终奖励也更高。这说明把模型和约束放进 actor 结构后，策略搜索空间被收缩到更有意义的区域，从而改善了样本效率。
 
 #### 证据块 B：Figure 6 展示 AC-MPC 在风扰和初值变化下更稳健
 
-![结果图：Figure 6，风扰与初始条件变化下的基线比较](__PUBLIC_IMAGE_PREFIX__/figure_6.png)
+![结果图：Figure 6，风扰与初始条件变化下的基线比较](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/figure_6.png)
 
 Figure 6 的 A 面板考察垂直赛道中的强风扰，B 面板考察水平赛道中的初始位置变化。论文正文进一步指出，在 Vertical Wind 条件下，AC-MPC 的成功率和平均速度分别达到 **83.33%** 与 **10.76 m/s**，明显优于 L1-MPC 的 **41.66%** 与 **8.69 m/s**，而 AC-MLP 和普通 MPC 在该设置下无法稳定完成任务。这个证据支持一个非常稳妥的结论：把 MPC 结构先验嵌入 actor 后，系统对外扰和状态偏移的耐受性显著提升。
 
 #### 证据块 C：Figure 7 说明 AC-MPC 对动力学参数变化更不敏感
 
-![结果图：Figure 7，质量、惯量和角速度上限变化下的成功率](__PUBLIC_IMAGE_PREFIX__/figure_7.png)
+![结果图：Figure 7，质量、惯量和角速度上限变化下的成功率](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/figure_7.png)
 
 Figure 7 进一步考察质量、XY 惯量和机体角速度上限的变化。图中 AC-MPC 在大范围参数偏移下仍保持较高成功率，而 AC-MLP 的性能随着参数偏离标称值会更快下降。这个现象与方法结构是一致的，因为 AC-MPC 在部署时仍然显式使用动力学模型，因此在一定范围内可以通过修改模型参数来适应变化，而无需完全重新训练。
 
 #### 证据块 D：Figure 8 表明 MPVE 对低 $\lambda$ 区域的样本效率提升尤其明显
 
-![结果图：Figure 8，MPVE 对样本效率的影响](__PUBLIC_IMAGE_PREFIX__/figure_8.png)
+![结果图：Figure 8，MPVE 对样本效率的影响](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-model-predictive-control-differentiable-optimization-meets-reinforcement-learning-for-agile-flight/images/figure_8.png)
 
 Figure 8 针对悬停稳定任务比较了 AC-MLP、AC-MPC 与 AC-MPC(MPVE) 在不同 TD$(\lambda)$ 设置下的最终奖励。图中的趋势很明显：MPVE 在较低 $\lambda$ 区域提升最大，这与作者的解释一致，即低 $\lambda$ 时 critic 对短期 Bellman 目标依赖更强，因此 MPC 预测带来的额外尾部信息更有价值。这个结果证明 MPVE 不是装饰性扩展，而是对 critic 学习真正有贡献的模块。
 

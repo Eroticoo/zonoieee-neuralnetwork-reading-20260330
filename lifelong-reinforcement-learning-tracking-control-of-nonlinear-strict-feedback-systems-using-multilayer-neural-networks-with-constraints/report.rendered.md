@@ -1,6 +1,6 @@
 # 使用多层神经网络并带约束的非线性严格反馈系统终身强化学习跟踪控制
 
-![论文抬头：标题与作者](__PUBLIC_IMAGE_PREFIX__/header.png)
+![论文抬头：标题与作者](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/header.png)
 
 - 关键词：严格反馈系统；多层神经网络；终身学习；Barrier Lyapunov函数；最优跟踪控制；Bellman误差
 - DOI / 论文链接：https://doi.org/10.1016/j.neucom.2024.128139
@@ -39,7 +39,7 @@ $$
 
 并要求误差始终保持在时间变化的安全边界内。
 
-![系统模型：strict-feedback 动态方程](__PUBLIC_IMAGE_PREFIX__/system_model.png)
+![系统模型：strict-feedback 动态方程](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/system_model.png)
 
 为了同时处理安全和最优性，作者把时间变化 Barrier Lyapunov 函数并入强化学习代价：
 
@@ -99,7 +99,7 @@ $$
 
 
 
-![技术块：TVBLF 与第一步最优性能指标](__PUBLIC_IMAGE_PREFIX__/tvblf.png)
+![技术块：TVBLF 与第一步最优性能指标](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/tvblf.png)
 
 这个结构有两个关键表现：当误差靠近安全边界时，barrier 值会发散；当误差位于安全域内部并接近原点时，barrier 保持有限且可微。因此，作者可以把 barrier 项直接加进性能指标中，使“保持安全”转化为“避免高代价”。
 
@@ -109,7 +109,7 @@ $$
 
 作者进一步用安全集 $\mathcal S=\{\zeta_i\mid b(\zeta_i,\kappa_{e_i}(t))>0\}$ 来刻画允许的误差区域，并在 **Definition 1** 中把 forward invariance 明确为控制目标的一部分。
 
-![技术块：Definition 1，安全集前向不变性](__PUBLIC_IMAGE_PREFIX__/definition_1.png)
+![技术块：Definition 1，安全集前向不变性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/definition_1.png)
 
 这一定义的重要性在于，它把“误差不越界”从一句工程描述变成了一个可被 Proposition 2 精确引用的数学目标。后文关于 safety 的证明并不是泛泛地说系统有界，而是证明轨迹始终不会穿过安全集边界。
 
@@ -117,7 +117,7 @@ $$
 
 在进入权值更新细节前，作者先用框图说明整个控制器由 identifier、actor、critic 和 lifelong learning 模块协同构成。critic 负责近似 value function，actor 负责近似最优控制，identifier 负责未知动力学重构，而 lifelong term 只显式作用于 critic，但会通过 critic 进一步影响 actor。
 
-![框架图：Figure 1，终身学习 OAT 控制结构](__PUBLIC_IMAGE_PREFIX__/figure_1.png)
+![框架图：Figure 1，终身学习 OAT 控制结构](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/figure_1.png)
 
 这张图的作用属于**系统结构说明**。它把全文中分散的两步 backstepping、MNN 近似、Bellman 误差更新和 LL 正则项放到一条流程线上，帮助理解为什么本文不是“普通 actor-critic 上再加个正则项”，而是完整的闭环控制架构。
 
@@ -125,7 +125,7 @@ $$
 
 在神经网络训练部分，**Lemma 1** 给出了 critic 和 actor 多层网络的在线权值更新律。critic 由 Bellman 误差驱动，actor 由控制输入误差驱动，并都采用归一化梯度下降与附加稳定项。
 
-![关键引理：Lemma 1，actor-critic MNN 更新律](__PUBLIC_IMAGE_PREFIX__/lemma_1.png)
+![关键引理：Lemma 1，actor-critic MNN 更新律](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/lemma_1.png)
 
 这一步的核心意义在于：论文没有把控制问题简单交给黑箱 BP，而是显式推导了与闭环误差结构一致的更新律。也正因为如此，后面 Theorem 1 才能把网络权值、误差状态和 identifier 误差一起纳入统一的 Lyapunov 分析。
 
@@ -135,7 +135,7 @@ $$
 
 本文最重的理论结果是 **Theorem 1**。它把系统动力学、误差方程、value function、identifier、actor 更新律和 LL-based critic 更新律同时纳入一个统一命题，并得出结论：整体闭环系统 UUB，且得到的控制策略接近最优且有界。
 
-![核心定理：Theorem 1，闭环 UUB 与近最优性](__PUBLIC_IMAGE_PREFIX__/theorem_1.png)
+![核心定理：Theorem 1，闭环 UUB 与近最优性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/theorem_1.png)
 
 这个定理的价值在于，它真正回答了“终身学习项会不会破坏闭环稳定性”这一关键问题。作者明确说明，LL 正则项会增加权值误差界，但不会破坏稳定性结论。这意味着 lifelong learning 在这里不是纯经验招数，而是经过闭环分析允许进入控制律设计的。
 
@@ -143,7 +143,7 @@ $$
 
 在稳定性之外，作者还通过 **Proposition 2** 专门证明安全性：若存在满足相应 HJB 条件的光滑函数，则闭环系统在控制输入作用下保持安全，同时最小化对应性能指标。
 
-![安全命题：Proposition 2，forward invariance 与安全最优性](__PUBLIC_IMAGE_PREFIX__/proposition_2.png)
+![安全命题：Proposition 2，forward invariance 与安全最优性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/proposition_2.png)
 
 这条命题的角色很清楚。Theorem 1 管的是整体有界和近最优；Proposition 2 管的是**安全域不被穿破**。二者配合起来，才构成本文所宣称的 safe lifelong RL tracking control。
 
@@ -151,7 +151,7 @@ $$
 
 最后，**Algorithm 1** 给出完整流程：初始化 actor、critic 和 identifier；对每个任务，如果不是首个任务则先根据上一任务计算 Fisher 信息矩阵并进行 LL 调整；随后在每个时刻计算 tracking error、virtual control、Bellman error，更新三类网络，并显式执行 TVBLF 安全约束。
 
-![算法流程：Algorithm 1，终身学习反馈控制流程](__PUBLIC_IMAGE_PREFIX__/algorithm_1.png)
+![算法流程：Algorithm 1，终身学习反馈控制流程](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/algorithm_1.png)
 
 这一步说明本文不是只给出静态分析结果，而是形成了可运行的 online control algorithm。尤其是“先用 Fisher 信息保留旧任务重要参数，再用当前 Bellman 误差学习新任务”这一逻辑，是全文区别于常规 actor-critic tracking control 的关键。
 
@@ -171,25 +171,25 @@ $$
 
 #### 证据块 A：Figure 2 表明本文方法在任务切换时仍保持更小的跟踪误差
 
-![结果图：Figure 2，Cartesian 轨迹与位置误差](__PUBLIC_IMAGE_PREFIX__/figure_2.png)
+![结果图：Figure 2，Cartesian 轨迹与位置误差](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/figure_2.png)
 
 Figure 2 展示了移动机器人在任务 1、任务 2、再回到任务 1 时的轨迹跟踪结果。作者指出，Prop LL 的位置误差在全程都保持较低，尤其在任务切换时明显优于文献方法。这个结果说明 lifelong regularization 的价值并不只是“保存旧权值”，而是切换任务时误差不会被突然放大。
 
 #### 证据块 B：Figure 3 说明速度误差和控制输入同样更平稳
 
-![结果图：Figure 3，速度误差与控制输入](__PUBLIC_IMAGE_PREFIX__/figure_3.png)
+![结果图：Figure 3，速度误差与控制输入](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/figure_3.png)
 
 Figure 3 中，Prop LL 在速度误差上更平稳，控制努力也保持有界。作者特别强调，TVBLF 在任务初期能够快速把误差约束在预设边界内，而 LL 则在任务切换时帮助保留已有知识，因此不会像对比方法那样在切换点附近出现明显的误差放大。
 
 #### 证据块 C：Figure 4 给出 IAE 与累计代价层面的综合优势
 
-![结果图：Figure 4，IAE 与累计代价](__PUBLIC_IMAGE_PREFIX__/figure_4.png)
+![结果图：Figure 4，IAE 与累计代价](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/figure_4.png)
 
 Figure 4 汇总了积分绝对误差和累计代价。作者给出的结论很明确：蓝色的 Prop LL 曲线整体低于红色的文献方法，尤其在任务切换和回访旧任务时优势更明显。这说明本文方法同时改善了瞬时跟踪质量和长期控制代价，而不是只在某个单一指标上占优。
 
 #### 证据块 D：Figure 5 直接展示了 lifelong learning 对权值保持的作用
 
-![结果图：Figure 5，多任务场景中的 actor-critic 权值范数](__PUBLIC_IMAGE_PREFIX__/figure_5.png)
+![结果图：Figure 5，多任务场景中的 actor-critic 权值范数](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/lifelong-reinforcement-learning-tracking-control-of-nonlinear-strict-feedback-systems-using-multilayer-neural-networks-with-constraints/images/figure_5.png)
 
 Figure 5 观察的是 actor-critic 权值在任务切换时的变化。任务切换时确实会出现小幅尖峰，但由于任务 1 和任务 2 存在一定重叠，且 LL 项会把 critic 保持在旧任务的重要参数附近，所以回到 Task 1 后权值又靠近先前状态，没有出现严重漂移。这正是本文针对 catastrophic forgetting 所要解决的问题。
 

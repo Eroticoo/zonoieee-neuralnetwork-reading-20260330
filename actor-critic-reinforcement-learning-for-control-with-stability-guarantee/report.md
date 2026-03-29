@@ -1,6 +1,6 @@
 # 具有稳定性保证的控制用 Actor-Critic 强化学习
 
-![论文抬头：标题与作者](__PUBLIC_IMAGE_PREFIX__/header.png)
+![论文抬头：标题与作者](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/header.png)
 
 - 关键词：强化学习；Lyapunov方法；稳定性保证；Actor-Critic；随机非线性系统；鲁棒控制
 - DOI / 论文链接：https://doi.org/10.1109/LRA.2020.3011351
@@ -32,7 +32,7 @@ $$
 c(s_t,a_t)=\mathbb E_{P(\cdot\mid s_t,a_t)}\|s^{(1)}_{t+1}-r\|.
 $$
 
-![问题定义：Definition 1，均值代价稳定性](__PUBLIC_IMAGE_PREFIX__/definition_1.png)
+![问题定义：Definition 1，均值代价稳定性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/definition_1.png)
 
 围绕这个代价，论文定义“均值代价稳定性”目标，即希望在某个吸引域内有
 
@@ -70,7 +70,7 @@ $$
 
 作者先在 **Assumption 1** 中要求初始状态分布在感兴趣的吸引域内处处有正概率。这个假设看上去很弱，但它在证明链中是必要的，因为若吸引域内某些状态永远不会出现在采样数据里，就无法用数据验证 Lyapunov 条件。
 
-![支撑条件：Assumption 1，吸引域可采样性](__PUBLIC_IMAGE_PREFIX__/assumption_1.png)
+![支撑条件：Assumption 1，吸引域可采样性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/assumption_1.png)
 
 因此，这个假设的作用属于**模型可验证性条件**。它不直接给出控制律，但决定了后面的稳定性不等式能否从“理论存在”变成“数据可检验”。
 
@@ -92,7 +92,7 @@ $$
 
 则系统在均值代价意义下稳定。
 
-![核心定理：Theorem 1，数据驱动稳定性条件](__PUBLIC_IMAGE_PREFIX__/theorem_1.png)
+![核心定理：Theorem 1，数据驱动稳定性条件](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/theorem_1.png)
 
 这个定理的价值在于，它把传统上需要在整个状态空间验证的 Lyapunov 下降条件，改写成只和采样分布有关的平均不等式。对强化学习来说，这意味着稳定性分析第一次被拉回到“经验数据可处理”的范围。
 
@@ -102,7 +102,7 @@ $$
 
 虽然 **Definition 1** 出现在前面，但它在逻辑上是定理与算法之间的桥。作者不是直接用经典均方稳定性或跟踪误差稳定性表述问题，而是用“均值代价稳定性”统一稳定和跟踪任务。这样，控制理论中的稳定问题和 RL 中的 cost objective 被统一到了同一个符号体系里。
 
-![桥接定义：Definition 1，均值代价稳定性](__PUBLIC_IMAGE_PREFIX__/definition_1.png)
+![桥接定义：Definition 1，均值代价稳定性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/definition_1.png)
 
 这一块的作用属于**问题重述工具**。它让后面的 Lyapunov 判据与 actor-critic 更新都围绕同一个 $c_\pi(s)$ 展开，避免出现一套稳定性符号和一套 RL 符号各说各话的问题。
 
@@ -110,7 +110,7 @@ $$
 
 在理论块落定后，作者给出 **Algorithm 1: Lyapunov-Based Actor-Critic (LAC)**。算法层面，它仍保留了 actor-critic 的基本结构：收集转移样本、更新 critic、更新 policy。但关键改动是 actor 的目标函数中加入了 Lyapunov 条件对应的约束项和熵约束项，并用拉格朗日乘子在线调节其权重。
 
-![算法流程：Algorithm 1，Lyapunov-Based Actor-Critic](__PUBLIC_IMAGE_PREFIX__/algorithm_1.png)
+![算法流程：Algorithm 1，Lyapunov-Based Actor-Critic](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/algorithm_1.png)
 
 这一块的意义主要有三点：
 
@@ -136,35 +136,35 @@ $$
 
 #### 证据块 A：Figure 1 说明 LAC 的训练收敛更稳
 
-![结果图：Figure 1，累计控制代价比较](__PUBLIC_IMAGE_PREFIX__/figure_1.png)
+![结果图：Figure 1，累计控制代价比较](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/figure_1.png)
 
 Figure 1 汇总了多个任务的训练累计代价。最稳定的结论是：LAC 在所有实验中都能稳定收敛，而 SAC 和 SPPO 在某些任务上会停在次优解甚至不收敛。对控制问题来说，这个结果很关键，因为它说明稳定性约束并没有牺牲可学性，反而提高了训练的一致性。
 
 #### 证据块 B：Figure 2 直接展示了稳定性保证带来的状态收敛差异
 
-![结果图：Figure 2，GRN / CompGRN 状态轨迹](__PUBLIC_IMAGE_PREFIX__/figure_2.png)
+![结果图：Figure 2，GRN / CompGRN 状态轨迹](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/figure_2.png)
 
 Figure 2 是最直接的稳定性证据。在 GRN 和 CompGRN 任务中，LAC 训练出的策略能让所有状态轨迹收敛到参考信号；相比之下，SAC 会出现发散或围绕参考信号持续振荡的情况。这个对比支持了本文最重要的主张：Lyapunov 约束不是只改善数值指标，而是会改变闭环系统的实际动态性质。
 
 #### 证据块 C：Figure 3 与 Figure 4 显示 LAC 对参数变化和外扰更稳
 
-![结果图：Figure 3，参数不确定性鲁棒性](__PUBLIC_IMAGE_PREFIX__/figure_3.png)
+![结果图：Figure 3，参数不确定性鲁棒性](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/figure_3.png)
 
 Figure 3 考察系统参数变化与过程噪声。作者在 CartPole 中改变杆长，在 GRN 中改变生物参数并引入过程噪声。结论是，LAC 在这些变化下仍能保持较高跟踪精度，而 SAC 在训练环境外的参数设置上明显失效。
 
-![结果图：Figure 4，持续扰动下的性能](__PUBLIC_IMAGE_PREFIX__/figure_4.png)
+![结果图：Figure 4，持续扰动下的性能](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/figure_4.png)
 
 Figure 4 则考察外部扰动。论文统计了不同扰动幅值下的死亡率或累计代价。总体趋势很清楚：LAC 在 CartPole、GRN、Swimmer、Minitaur 等更脆弱的系统上显著优于 SAC 和 SPPO，在很多场景下也优于 LQR。这说明稳定性约束带来的不是表面上的“保守稳定”，而是更强的抗扰能力。
 
 #### 证据块 D：Figure 5 说明 LAC 学到的是可泛化跟踪策略
 
-![结果图：Figure 5，未见参考轨迹上的泛化](__PUBLIC_IMAGE_PREFIX__/figure_5.png)
+![结果图：Figure 5，未见参考轨迹上的泛化](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/figure_5.png)
 
 Figure 5 测试了对未见参考信号的跟踪能力。LAC 能较稳定地跟踪不同周期的正弦参考和不同常值参考，而且方差较小；SAC 对原训练参考还能工作，但换到新参考信号后容易退化。这个结果很重要，因为它表明 LAC 的稳定性结构并未把策略限制在“记忆训练分布”的窄域内。
 
 #### 证据块 E：Figure 6 揭示了 Lyapunov 候选选择会影响鲁棒性
 
-![结果图：Figure 6，不同 Lyapunov 候选的影响](__PUBLIC_IMAGE_PREFIX__/figure_6.png)
+![结果图：Figure 6，不同 Lyapunov 候选的影响](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/actor-critic-reinforcement-learning-for-control-with-stability-guarantee/images/figure_6.png)
 
 作者还比较了有限时域累计代价与无限时域 value function 两类 Lyapunov 候选。Figure 6 表明，这些选择对收敛速度影响不大，但会显著影响扰动下的鲁棒性。尤其是在 CartPole 中，较短时域的 Lyapunov 候选反而能带来更强的抗冲击能力。这说明“Lyapunov critic 长什么样”本身也是一个设计自由度，而不是只要有一个 critic 就够了。
 

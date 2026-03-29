@@ -1,6 +1,6 @@
 # 基于强化学习的非线性离散时间系统周期事件触发自适应跟踪控制设计
 
-![论文抬头：标题与作者](__PUBLIC_IMAGE_PREFIX__/header.png)
+![论文抬头：标题与作者](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/header.png)
 
 - 关键词：周期事件触发机制；强化学习；神经网络；Actor-Critic；离散时间系统；自适应跟踪控制
 - DOI / 论文链接：https://doi.org/10.1016/j.neunet.2022.06.039
@@ -35,7 +35,7 @@ $$
 z(k+1)=f(x(k))+g(x(k))u(k)-y_d(k+1).
 $$
 
-![系统模型：离散时间非线性系统与误差方程](__PUBLIC_IMAGE_PREFIX__/system_model.png)
+![系统模型：离散时间非线性系统与误差方程](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/system_model.png)
 
 在此基础上，作者设计了一个带周期特征的事件触发更新律。其结构核心可概括为
 
@@ -81,7 +81,7 @@ $$
 
 于是实际误差系统可以理解为“实际控制输入与理想控制输入之间差距”驱动的动态系统。这一步的作用很基础，但非常关键，因为后面的 actor 近似对象并不是抽象控制律，而是这个理想输入。
 
-![系统模型：离散时间非线性系统与误差方程](__PUBLIC_IMAGE_PREFIX__/system_model.png)
+![系统模型：离散时间非线性系统与误差方程](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/system_model.png)
 
 这块内容的价值在于，它把控制目标明确成“压缩误差系统”，而不是孤立地去拟合某个回报函数。对后文 RBFNN 近似和稳定性分析来说，这就是整个推导的起点。
 
@@ -89,7 +89,7 @@ $$
 
 作者在 **3.1 Periodic event-triggering mechanism** 中给出本文最核心的触发条件。其逻辑并不复杂：只有当相对误差项 $G(k_j,i)$ 经触发系数放大后超过由 $H(k_j)B(k_j)$ 给出的阈值时，系统才进入下一个触发时刻。
 
-![关键机制：周期事件触发条件](__PUBLIC_IMAGE_PREFIX__/periodic_etm.png)
+![关键机制：周期事件触发条件](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/periodic_etm.png)
 
 这里最有价值的设计是辅助变量 $H(k_j)$。它并不是可有可无的修饰项，而是用来延展阈值函数范围、推迟下一次触发时刻的关键部件。也正因为有它，文中才能宣称触发间隔存在周期下界，通信事件数量可以随误差状态动态调节。这块机制属于全文的工程核心，因为没有它，所谓“节省通信资源”就无法落到一个可分析的触发律上。
 
@@ -97,7 +97,7 @@ $$
 
 论文没有把 critic 和 actor 分开孤立介绍，而是用 Figure 1 直接给出事件触发 RL 最优控制框图。系统输出先与参考信号形成误差，误差一方面送入 critic 估计长期性能指标，另一方面进入 approximator、触发条件和 actor 网络，最终由 controller 在触发时刻输出更新后的控制量。
 
-![框架图：Figure 1，事件触发 RL 最优控制结构](__PUBLIC_IMAGE_PREFIX__/figure_1.png)
+![框架图：Figure 1，事件触发 RL 最优控制结构](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/figure_1.png)
 
 这张图的重要性在于，它清楚说明了本文并不是普通 actor-critic 外挂一个 ETM，而是让触发条件、辅助变量、critic 估值和 actor 控制器构成一个统一闭环。尤其是 `Auxiliary variable -> Triggering condition -> Controller` 这条链，解释了资源节约是如何直接嵌入控制回路的。
 
@@ -105,7 +105,7 @@ $$
 
 在所有设计落定后，作者在 **Theorem 1** 中给出总括性结论：对系统 (1)，在给定的事件触发律与网络权值更新律下，闭环系统全部信号均为 UUB，且跟踪误差 $z_1(k),z_2(k)$ 收敛到零附近小邻域。
 
-![核心定理：Theorem 1，闭环 UUB 与误差收敛](__PUBLIC_IMAGE_PREFIX__/theorem_1.png)
+![核心定理：Theorem 1，闭环 UUB 与误差收敛](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/theorem_1.png)
 
 这一定理的意义非常直接。它不是只证明触发机制本身不发散，也不是只说明网络权值有界，而是把**误差状态、触发控制器和 actor-critic 学习过程**一起纳入同一个稳定性命题。对这种资源受限控制设计来说，这一步就是方法可信度的真正支撑。
 
@@ -125,31 +125,31 @@ $$
 
 #### 证据块 A：Figure 2 说明 Example 1 中状态能稳定跟踪参考信号
 
-![结果图：Figure 2，状态 $x_1$ 与期望轨迹](__PUBLIC_IMAGE_PREFIX__/figure_2.png)
+![结果图：Figure 2，状态 $x_1$ 与期望轨迹](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/figure_2.png)
 
 Figure 2 展示了 Example 1 中 $x_1$ 对参考轨迹的跟踪结果。论文文字说明指出，系统状态在约 60 秒后即可较好贴合期望信号。这个结果至少支持一个稳妥结论：在未知离散时间非线性动力学下，本文控制方案能够完成基本跟踪任务，而不是只在理论推导里成立。
 
 #### 证据块 B：Figure 5 表明 critic 估计的长期性能指标会收敛到零附近
 
-![结果图：Figure 5，战略效用函数 $\hat R_1$](__PUBLIC_IMAGE_PREFIX__/figure_5.png)
+![结果图：Figure 5，战略效用函数 $\hat R_1$](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/figure_5.png)
 
 Figure 5 关注的是估计战略效用函数 $\hat R_1$。作者的论点是，这个量包含未来跟踪表现的信息，而其快速收敛到零附近，意味着 critic 网络确实学到了可用于控制更新的长期性能评价。对 actor-critic 结构来说，这比单纯看状态轨迹更重要，因为它说明学习信号本身是稳定且有解释性的。
 
 #### 证据块 C：Figure 13 直接体现了周期 ETM 的资源节约效果
 
-![结果图：Figure 13，周期 ETM 下的触发间隔](__PUBLIC_IMAGE_PREFIX__/figure_13.png)
+![结果图：Figure 13，周期 ETM 下的触发间隔](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/figure_13.png)
 
 Figure 13 是本文最能体现“周期事件触发”价值的一张图。图中触发间隔 $K=k_{j+1}-k_j$ 始终保持在一个正的周期下界之上，没有出现连续密集触发。这个现象和作者在理论部分的主张是一致的：周期 ETM 不只是减少若干次通信，而是通过触发结构保证事件数量被限制在可控范围内。
 
 #### 证据块 D：Figure 15 说明方法可以迁移到扭摆系统这类物理对象
 
-![结果图：Figure 15，扭摆系统状态跟踪](__PUBLIC_IMAGE_PREFIX__/figure_15.png)
+![结果图：Figure 15，扭摆系统状态跟踪](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/figure_15.png)
 
 在 Example 2 中，Figure 15 展示了扭摆系统角度与角速度对参考信号的跟踪。论文指出，两类状态都能逐步贴近目标，误差收敛到小邻域。这个结果的价值在于，它把方法从抽象离散系统推进到了一个具有明确物理意义的装置模型，说明控制器结构本身具有一定迁移性。
 
 #### 证据块 E：Figure 17 说明效用函数与控制输入在触发机制下保持可控
 
-![结果图：Figure 17，战略效用函数与控制输入轨迹](__PUBLIC_IMAGE_PREFIX__/figure_17.png)
+![结果图：Figure 17，战略效用函数与控制输入轨迹](https://cdn.jsdelivr.net/gh/Eroticoo/zonoieee-neuralnetwork-reading-20260330@a273cb9e029a91f834e231dca796ba6f1457ad59/tang-2022-periodic-event-triggered-adaptive-tracking-control-design/images/figure_17.png)
 
 Figure 17 的两部分对应两个不同层面的结论。左图说明战略效用函数在 Example 2 中同样保持有界并收敛；右图则表明控制输入只在触发时刻发生更新，在区间 $[k_j,k_{j+1})$ 内保持不变。这正好回到了本文最初的目标：在不连续刷新控制器的情况下，仍然实现稳定的长期跟踪。
 
